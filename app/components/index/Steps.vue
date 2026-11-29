@@ -1,3 +1,12 @@
+<script setup>
+defineProps({
+    steps: {
+        type: Array,
+        default: () => []
+    }
+});
+</script>
+
 <template>
     <section class="container" aria-labelledby="steps-heading">
         <h2 id="steps-heading" class="section-heading text-center lg:text-start">Этапы ремонта</h2>
@@ -32,12 +41,3 @@
         </ol>
     </section>
 </template>
-
-<script setup>
-defineProps({
-    steps: {
-        type: Array,
-        default: () => []
-    }
-});
-</script>
