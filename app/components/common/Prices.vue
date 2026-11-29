@@ -1,3 +1,13 @@
+<script setup>
+defineProps({
+    pageHeading: Boolean,
+    prices: {
+        type: Array,
+        required: true
+    }
+})
+</script>
+
 <template>
     <section class="container" aria-labelledby="prices-heading">
         <div class="lg:w-2/3 bg-white p-4 sm:p-8 m-auto">
@@ -18,13 +28,3 @@
         </div>
     </section>
 </template>
-
-<script setup>
-defineProps({
-    pageHeading: Boolean,
-    prices: {
-        type: Array,
-        required: true
-    }
-})
-</script>

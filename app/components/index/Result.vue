@@ -4,30 +4,13 @@ import image2 from '~/assets/images/index/2.webp';
 import image3 from '~/assets/images/index/3.webp';
 import image4 from '~/assets/images/index/4.webp';
 import image5 from '~/assets/images/index/5.webp';
-import image6 from '~/assets/images/index/6.webp';
-import image7 from '~/assets/images/index/7.webp';
-import image8 from '~/assets/images/index/8.webp';
-import image9 from '~/assets/images/index/9.webp';
-import image10 from '~/assets/images/index/10.webp';
-import image11 from '~/assets/images/index/11.webp';
-import image12 from '~/assets/images/index/12.webp';
 
-const starChip = 'Слева на стекле белый звездообразный скол, справа после ремонта виден слабый след.';
-const radialChip = 'Скол с тёмным центром и расходящимися лучами. На правом снимке после ремонта лучи почти не видны.';
-const crack = 'Слева над приборной панелью видна длинная трещина. Справа тот же участок стекла после ремонта.';
 const photos = [
-    { src: image1, alt: starChip },
-    { src: image2, alt: radialChip },
-    { src: image3, alt: crack },
-    { src: image4, alt: starChip },
-    { src: image5, alt: radialChip },
-    { src: image6, alt: crack },
-    { src: image7, alt: radialChip },
-    { src: image8, alt: 'Слева кольцевой скол с двумя лучами, справа инструмент указывает на место ремонта.' },
-    { src: image9, alt: 'Скол рядом с линейкой. На двух снимках справа инструмент указывает на след от скола.' },
-    { src: image10, alt: 'Тёмный скол на стекле с волнистыми нитями обогрева. На последнем снимке видны только нити.' },
-    { src: image11, alt: 'На снимках видны приспособление для ремонта на стекле, обработанный участок и автомобиль.' },
-    { src: image12, alt: 'Скол 45 мм на стекле Lanos до и после ремонта. На правом снимке остался бледный след.' },
+    { src: image1, alt: 'Скол с расходящимися трещинами. После ремонта остались тонкие следы.' },
+    { src: image2, alt: 'Круглый скол на стекле с нитями обогрева. После ремонта след скола почти незаметен.' },
+    { src: image3, alt: 'Звездообразный скол с длинными лучами. После ремонта на стекле остались слабые следы.' },
+    { src: image4, alt: 'Круглый скол с мутным центром. После ремонта виден тонкий контур.' },
+    { src: image5, alt: 'Крупный скол с сетью трещин. После ремонта видны тонкие линии.' },
 ];
 const activePhoto = ref<(typeof photos)[number] | null>(null);
 const swiperReady = shallowRef(false);
@@ -89,15 +72,49 @@ onMounted(async () => {
             id="photo-dialog"
             :open="activePhoto !== null"
             aria-label="Увеличенная фотография ремонта"
-            class="w-full md:w-3/4 lg:w-1/2 bg-white pt-14"
+            class="photo-dialog w-fit bg-white"
             @close="activePhoto = null"
         >
-            <img v-if="activePhoto" :src="activePhoto.src" :alt="activePhoto.alt" class="w-full max-h-[75dvh] object-contain" />
+            <div v-if="activePhoto" class="relative w-fit mx-auto">
+                <img :src="activePhoto.src" :alt="activePhoto.alt" class="photo-dialog-image" />
+                <span class="photo-label photo-label-before">до ремонта</span>
+                <span class="photo-label">после ремонта</span>
+            </div>
         </site-popup>
     </section>
 </template>
 
 <style scoped>
+.photo-dialog {
+    --photo-dialog-padding: 0rem;
+    padding: var(--photo-dialog-padding);
+}
+
+@media (min-width: 768px) {
+    .photo-dialog {
+        --photo-dialog-padding: 3.5rem;
+    }
+}
+
+.photo-dialog-image {
+    max-height: min(75dvh, calc(100dvh - 1rem - 2 * var(--photo-dialog-padding)));
+}
+
+.photo-label {
+    position: absolute;
+    bottom: .625rem;
+    left: .875rem;
+    color: white;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
+}
+
+.photo-label-before {
+    bottom: calc(50% + .625rem);
+}
+
 swiper-slide:not(.swiper-slide-visible) {
     visibility: hidden;
 }
