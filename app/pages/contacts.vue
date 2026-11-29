@@ -58,7 +58,7 @@ useHead(head);
             </client-only>
         </div>
 
-        <common-form class="section-top-offset" title="Связаться с нами" embedded />
+        <!-- <common-form class="section-top-offset" title="Связаться с нами" embedded /> -->
     </div>
 </template>
 

@@ -28,7 +28,7 @@
 
                 <common-socials class="ml-8" />
 
-                <ui-btn type="button" class="ml-16" aria-haspopup="dialog" aria-controls="callback-dialog" @click="globalStore.togglePopup(true)">Заказать звонок</ui-btn>
+                <!-- <ui-btn type="button" class="ml-16" aria-haspopup="dialog" aria-controls="callback-dialog" @click="globalStore.togglePopup(true)">Заказать звонок</ui-btn> -->
             </div>
 
             <div class="flex xl:hidden items-center gap-3 lg:gap-8">

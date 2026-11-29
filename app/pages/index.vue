@@ -82,7 +82,7 @@
 
         <index-faq class="section-top-offset" :faq="faq" />
 
-        <common-form class="section-top-offset" title="Связаться с нами" embedded />
+        <!-- <common-form class="section-top-offset" title="Связаться с нами" embedded /> -->
 
         <section class="section-top-offset" aria-labelledby="contacts-heading">
             <h2 id="contacts-heading" class="container section-heading">Контакты</h2>
