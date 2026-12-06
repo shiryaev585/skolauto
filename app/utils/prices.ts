@@ -20,21 +20,16 @@ export const prices: Price[] = [
   {
     id: generateUUID(),
     label: 'Ремонт скола (5₽)',
-    value: '3500-5000р.'
-  },
-  {
-    id: generateUUID(),
-    label: 'Ремонт трещин',
-    value: '100р./см.'
+    value: '3500-4500р.'
   },
   {
     id: generateUUID(),
     label: 'Ремонт трещин до 19см',
-    value: '2000р.'
+    value: '3000р.'
   },
   {
     id: generateUUID(),
-    label: 'Остановка трещины',
-    value: '500/1000р.'
+    label: 'Ремонт трещин более 19см',
+    value: '150р/см.'
   },
 ];

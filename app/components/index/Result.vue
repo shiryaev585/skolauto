@@ -33,7 +33,7 @@ onMounted(async () => {
 
 <template>
     <section class="container" aria-labelledby="results-heading">
-        <h2 id="results-heading" class="section-heading">Результат</h2>
+        <h2 id="results-heading" class="section-heading">Результат ремонта</h2>
         <swiper-container
             v-if="swiperReady"
             :slides-per-view="1"
@@ -81,6 +81,17 @@ onMounted(async () => {
                 <span class="photo-label">после ремонта</span>
             </div>
         </site-popup>
+
+        <ul class="list-disc pl-7 text-md">
+            <li>Прозрачность стекла в&nbsp;месте ремонта сколов восстанавливается до&nbsp;98%.</li>
+            <li>Прочность трещин после ремонта приближается к&nbsp;прочности целого стекла.</li>
+            <li>Долговечность ремонта сколов и&nbsp;трещин автостекол&nbsp;&mdash; от&nbsp;15&nbsp;лет.</li>
+            <li>Процент рекламаций по&nbsp;ремонту длинных трещин (до&nbsp;60-80см.), за&nbsp;год, с&nbsp;учётом их&nbsp;гарантийного обслуживания&nbsp;&mdash; не&nbsp;более 0,2%.</li>
+        </ul>
+
+        <!-- <p class="text-md mt-6">
+            Убедиться в&nbsp;правильности выбора сервиса по&nbsp;ремонту автостекол вам поможет официальная гарантия от&nbsp;ПРОФИ ГЛАСС на&nbsp;ремонт сколов и&nbsp;трещин на&nbsp;срок 1&nbsp;год.
+        </p> -->
     </section>
 </template>
 
