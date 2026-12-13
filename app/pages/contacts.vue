@@ -31,7 +31,7 @@ useHead(head);
 
         <common-contacts-info class="section-top-offset" visit-info-id="contacts-visit-info" />
 
-        <div class="map container section-top-offset">
+        <div id="map" class="map container section-top-offset">
             <client-only>
                 <yandex-map
                     tag="section"

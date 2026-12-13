@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { MetaObject } from 'nuxt/schema';
-import { steps, prices } from '~/utils';
+import { prices } from '~/utils';
 
 const faq = [
     {
@@ -39,8 +39,8 @@ useHead(head);
     <div class="page mb-16">
         <index-intro />
 
-        <section class="container section-top-offset flex flex-col gap-6">
-            <h2 class="section-heading">Что ремонтируем</h2>
+        <section class="container section-top-offset flex flex-col gap-6" aria-labelledby="what-we-repair">
+            <h2 id="what-we-repair" class="section-heading">Что ремонтируем</h2>
             <div class="flex flex-col md:flex-row justify-between gap-6">
                 <div class="flex flex-col gap-6">
                     <div class="flex flex-col">
@@ -88,6 +88,11 @@ useHead(head);
         <section class="section-top-offset" aria-labelledby="contacts-heading">
             <h2 id="contacts-heading" class="container section-heading">Контакты</h2>
             <common-contacts-info class="inner-top-offset" />
+            <div class="container mt-4">
+                <nuxt-link to="/contacts#map" class="inline-flex items-center min-h-11 text-xl underline underline-offset-4 link-hover">
+                    Карта проезда
+                </nuxt-link>
+            </div>
         </section>
 
         <!-- <index-posts-carousel class="section-top-offset" /> -->
