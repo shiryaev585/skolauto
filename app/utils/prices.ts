@@ -30,6 +30,6 @@ export const prices: Price[] = [
   {
     id: generateUUID(),
     label: 'Ремонт трещин более 19см',
-    value: '150р/см.'
+    value: '120-150р/см.'
   },
 ];

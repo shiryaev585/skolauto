@@ -121,6 +121,17 @@ const addressHref = computed(() => contacts.address.href);
         line-height: 1.8;
     }
 
+    @media (width < 1024px) {
+        &__contacts {
+            text-shadow: 0 1px 4px #061c43;
+        }
+
+        &__address,
+        &__guarantee {
+            text-wrap: balance;
+        }
+    }
+
     @media (min-width: 768px) {
         &__content {
             padding-top: 4rem;

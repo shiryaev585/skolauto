@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { MetaObject } from 'nuxt/schema';
+import MobileMenu from '~/components/site/MobileMenu.vue';
 import { prices } from '~/utils';
 
 const faq = [
@@ -38,6 +39,7 @@ useHead(head);
 <template>
     <div class="page mb-16">
         <index-intro />
+        <MobileMenu class="lg:hidden" home />
 
         <section class="container section-top-offset flex flex-col gap-6" aria-labelledby="what-we-repair">
             <h2 id="what-we-repair" class="section-heading">Что ремонтируем</h2>
@@ -47,7 +49,7 @@ useHead(head);
                         <span class="text-md">Сервис ПРОФИ ГЛАСС с&nbsp;2008г. проводит ремонт автостекол&nbsp;&mdash; сколов и&nbsp;трещин различной формы, размеров, состояний и&nbsp;мест расположения:</span>
                         <ul class="list-disc pl-7 text-md">
                             <li>простых и&nbsp;сложных сколов, коротких и&nbsp;длинных трещин;</li>
-                            <li>новых и&nbsp;старых, чистых и&nbsp;грязных;;</li>
+                            <li>новых и&nbsp;старых, чистых и&nbsp;грязных;</li>
                             <li>в&nbsp;наружном и&nbsp;внутреннем слое стекла;</li>
                             <li>на&nbsp;лобовых, боковых, задних стеклах, стеклянных люках и&nbsp;панорамных крышах авто;</li>
                             <li>на&nbsp;бронированных автостеклах.</li>
@@ -70,11 +72,11 @@ useHead(head);
         <index-result class="section-top-offset" />
 
         <div class="container section-top-offset flex flex-col gap-2">
-            <p class="text-xl">
-                Убедиться в&nbsp;правильности выбора сервиса по&nbsp;ремонту автостекол вам поможет официальная гарантия от&nbsp;ПРОФИ ГЛАСС на&nbsp;ремонт сколов и&nbsp;трещин на&nbsp;срок 1&nbsp;год.
+            <p>
+                Убедиться в&nbsp;правильности выбора сервиса по&nbsp;ремонту автостекол вам поможет <b>официальная гарантия</b> от&nbsp;ПРОФИ ГЛАСС на&nbsp;ремонт сколов и&nbsp;трещин на&nbsp;срок 1&nbsp;год.
             </p> 
 
-            <p class="text-xl font-bold">
+            <p class="font-bold">
                 Где другие предлагают только замену, мы&nbsp;делаем ремонт и&nbsp;даем гарантию.
             </p>
         </div>

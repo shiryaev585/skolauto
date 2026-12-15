@@ -4,6 +4,15 @@ import image2 from '~/assets/images/index/2.webp';
 import image3 from '~/assets/images/index/3.webp';
 import image4 from '~/assets/images/index/4.webp';
 import image5 from '~/assets/images/index/5.webp';
+import image6 from '~/assets/images/index/6.webp';
+import image7 from '~/assets/images/index/7.webp';
+import image8 from '~/assets/images/index/8.webp';
+import image9 from '~/assets/images/index/9.webp';
+import image10 from '~/assets/images/index/10.webp';
+import image11 from '~/assets/images/index/11.webp';
+import image12 from '~/assets/images/index/12.webp';
+import image13 from '~/assets/images/index/13.webp';
+import image14 from '~/assets/images/index/14.webp';
 
 const photos = [
     { src: image1, alt: 'Скол с расходящимися трещинами. После ремонта остались тонкие следы.' },
@@ -11,6 +20,15 @@ const photos = [
     { src: image3, alt: 'Звездообразный скол с длинными лучами. После ремонта на стекле остались слабые следы.' },
     { src: image4, alt: 'Круглый скол с мутным центром. После ремонта виден тонкий контур.' },
     { src: image5, alt: 'Крупный скол с сетью трещин. После ремонта видны тонкие линии.' },
+    { src: image6, alt: 'Скол с множеством трещин. После ремонта видны тонкие следы.' },
+    { src: image7, alt: 'Круглый скол с нитями обогрева. После ремонта след скола почти незаметен.' },
+    { src: image8, alt: 'Звездообразный скол с длинными лучами. После ремонта на стекле остались слабые следы.' },
+    { src: image9, alt: 'Круглый скол с мутным центром. После ремонта виден тонкий контур.' },
+    { src: image10, alt: 'Крупный скол с сетью трещин. После ремонта видны тонкие линии.' },
+    { src: image11, alt: 'Скол с расходящимися трещинами. После ремонта остались тонкие следы.' },
+    { src: image12, alt: 'Круглый скол на стекле с нитями обогрева. После ремонта след скола почти незаметен.' },
+    { src: image13, alt: 'Звездообразный скол с длинными лучами. После ремонта на стекле остались слабые следы.' },
+    { src: image14, alt: 'Круглый скол с мутным центром. После ремонта виден тонкий контур.' },
 ];
 const activePhoto = ref<(typeof photos)[number] | null>(null);
 const swiperReady = shallowRef(false);

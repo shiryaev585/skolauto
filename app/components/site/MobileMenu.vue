@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { mapLink, pageLinks, repairLinks, studyLink } from '~/utils/siteNavigation';
 
-defineProps<{ heading?: 'h1' | 'h2' }>();
+defineProps<{ home?: boolean }>();
 const emit = defineEmits<{ navigate: [] }>();
 const route = useRoute();
 const isMounted = shallowRef(false);
@@ -13,17 +13,9 @@ onMounted(() => {
 </script>
 
 <template>
-    <nav class="mobile-menu flex" aria-label="Основная навигация">
-        <nuxt-img
-            class="mobile-menu__background"
-            src="/images/index/intro-bg.webp"
-            alt=""
-            :loading="heading === 'h1' ? 'eager' : 'lazy'"
-            :fetchpriority="heading === 'h1' ? 'high' : undefined"
-        />
-
+    <nav class="mobile-menu flex" :class="{ 'mobile-menu--home': home }" aria-label="Основная навигация">
         <div>
-            <component :is="heading ?? 'h2'" class="mobile-menu__title">Ремонт автостёкол в&nbsp;Орле</component>
+            <h2 class="mobile-menu__title">Ремонт автостёкол в&nbsp;Орле</h2>
             <p class="mobile-menu__subtitle">Легковые, грузовые, автобусы</p>
             <ul role="list">
                 <li v-for="link in repairLinks" :key="link.href">
@@ -62,36 +54,26 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .mobile-menu {
-    position: relative;
-    isolation: isolate;
     flex-direction: column;
     align-items: center;
     min-height: var(--mobile-menu-min-height, calc(100svh - var(--header-height)));
     gap: clamp(1.25rem, 4dvh, 2.5rem);
     padding: clamp(2rem, 6dvh, 4rem) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
-    background: #061c43;
+    background:
+        linear-gradient(rgb(0 10 34 / 82%), rgb(0 10 34 / 22%)),
+        #061c43 url('/images/index/intro-bg.webp') center top / cover;
     color: white;
     font-size: 1.125rem;
     text-align: center;
 
-    &::before,
-    &__background {
-        position: absolute;
-        inset: 0;
-    }
+    &--home {
+        background:
+            linear-gradient(rgb(0 10 34 / 35%) 48%, rgb(0 10 34 / 12%) 76%, rgb(0 10 34 / 45%)),
+            #365e94 url('/images/index/menu-mountain.webp') 20% 78% / cover;
 
-    &::before {
-        content: '';
-        z-index: -1;
-        background: linear-gradient(rgb(0 10 34 / 82%), rgb(0 10 34 / 22%));
-    }
-
-    &__background {
-        z-index: -2;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
+        .mobile-menu__socials {
+            padding-top: 4.5rem;
+        }
     }
 
     &__title {
@@ -144,10 +126,7 @@ onMounted(() => {
     }
 
     @media (forced-colors: active) {
-        &::before,
-        &__background {
-            display: none;
-        }
+        background-image: none;
     }
 }
 </style>
