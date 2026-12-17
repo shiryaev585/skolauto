@@ -18,6 +18,6 @@ const addressHref = computed(() => contacts.address.href);
                 {{ contacts.address.value }}<span class="sr-only"> (на карте, в новой вкладке)</span>
             </a>
         </div>
-        <span :id="visitInfoId" class="text-xl">Заезд справа от&nbsp;мойки самообслуживания (территория бывшего АТП). Ежедневно с&nbsp;08-00 до&nbsp;20-00, кроме Воскресения.</span>
+        <span :id="visitInfoId" class="text-xl">Заезд справа от&nbsp;мойки самообслуживания (территория бывшего АТП). Ежедневно с&nbsp;09-00 до&nbsp;21-00, кроме Воскресения.</span>
     </address>
 </template>
