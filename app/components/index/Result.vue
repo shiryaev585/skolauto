@@ -50,68 +50,73 @@ onMounted(async () => {
 </script>
 
 <template>
-    <section class="container" aria-labelledby="results-heading">
-        <h2 id="results-heading" class="section-heading">Результат ремонта</h2>
-        <ul class="inner-top-offset list-disc pl-7 text-md">
-            <li>Прозрачность стекла в&nbsp;месте ремонта сколов восстанавливается до&nbsp;98%.</li>
-            <li>Прочность трещин после ремонта приближается к&nbsp;прочности целого стекла.</li>
-            <li>Долговечность ремонта сколов и&nbsp;трещин автостекол&nbsp;&mdash; от&nbsp;15&nbsp;лет.</li>
-            <li>Процент рекламаций по&nbsp;ремонту длинных трещин (до&nbsp;60-80см.), за&nbsp;год, с&nbsp;учётом их&nbsp;гарантийного обслуживания&nbsp;&mdash; не&nbsp;более 0,2%.</li>
-        </ul>
-
-        <div id="repair-examples" class="inner-top-offset">
-            <swiper-container
-                v-if="swiperReady"
-                :slides-per-view="1"
-                :space-between="15"
-                :loop="true"
-                :watch-slides-progress="true"
-                :a11y="a11y"
-                :pagination="{ clickable: true, bulletElement: 'button' }"
-                :breakpoints="{
-                    768: { slidesPerView: 2 },
-                    1024: { slidesPerView: 3 },
-                    1280: { slidesPerView: 4 },
-                }"
-            >
-                <swiper-slide v-for="(photo, i) in photos" :key="i">
-                    <button
-                        type="button"
-                        class="photo-button block w-full hover:opacity-90"
-                        aria-haspopup="dialog"
-                        aria-controls="photo-dialog"
-                        @click="activePhoto = photo"
-                    >
-                        <span class="sr-only">Увеличить фото {{ i + 1 }}. </span>
-                        <img :src="photo.src" :alt="photo.alt" loading="lazy" class="h-96 object-cover w-full" />
-                    </button>
-                </swiper-slide>
-            </swiper-container>
-            <ul v-else role="list" aria-label="Фотографии ремонта" class="flex gap-4 overflow-x-auto">
-                <li v-for="(photo, i) in photos" :key="i" class="w-full md:w-1/2 lg:w-1/3 xl:w-1/4 shrink-0">
-                    <a :href="photo.src"><img :src="photo.src" :alt="photo.alt" loading="lazy" class="h-96 w-full object-cover" /></a>
-                </li>
+    <div class="container">
+        <section aria-labelledby="results-heading">
+            <h2 id="results-heading" class="section-heading">Результат ремонта</h2>
+            <ul class="inner-top-offset list-disc pl-7 text-md">
+                <li>Прозрачность стекла в&nbsp;месте ремонта сколов восстанавливается до&nbsp;98%.</li>
+                <li>Прочность трещин после ремонта приближается к&nbsp;прочности целого стекла.</li>
+                <li>Долговечность ремонта сколов и&nbsp;трещин автостекол&nbsp;&mdash; от&nbsp;15&nbsp;лет.</li>
+                <li>Процент рекламаций по&nbsp;ремонту длинных трещин (до&nbsp;60-80см.), за&nbsp;год, с&nbsp;учётом их&nbsp;гарантийного обслуживания&nbsp;&mdash; не&nbsp;более 0,2%.</li>
             </ul>
-        </div>
+        </section>
 
-        <site-popup
-            id="photo-dialog"
-            :open="activePhoto !== null"
-            aria-label="Увеличенная фотография ремонта"
-            class="photo-dialog w-fit bg-white"
-            @close="activePhoto = null"
-        >
-            <div v-if="activePhoto" class="relative w-fit mx-auto">
-                <img :src="activePhoto.src" :alt="activePhoto.alt" class="photo-dialog-image" />
-                <span class="photo-label photo-label-before">до ремонта</span>
-                <span class="photo-label">после ремонта</span>
+        <section class="section-top-offset" aria-labelledby="repair-examples">
+            <h2 id="repair-examples" class="section-heading">Примеры ремонта</h2>
+            <div class="inner-top-offset">
+                <swiper-container
+                    v-if="swiperReady"
+                    :slides-per-view="1"
+                    :space-between="15"
+                    :loop="true"
+                    :watch-slides-progress="true"
+                    :a11y="a11y"
+                    :pagination="{ clickable: true, bulletElement: 'button' }"
+                    :breakpoints="{
+                        768: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 },
+                        1280: { slidesPerView: 4 },
+                    }"
+                >
+                    <swiper-slide v-for="(photo, i) in photos" :key="i">
+                        <button
+                            type="button"
+                            class="photo-button block w-full hover:opacity-90"
+                            aria-haspopup="dialog"
+                            aria-controls="photo-dialog"
+                            @click="activePhoto = photo"
+                        >
+                            <span class="sr-only">Увеличить фото {{ i + 1 }}. </span>
+                            <img :src="photo.src" :alt="photo.alt" loading="lazy" class="h-96 object-cover w-full" />
+                        </button>
+                    </swiper-slide>
+                </swiper-container>
+                <ul v-else role="list" aria-label="Фотографии ремонта" class="flex gap-4 overflow-x-auto">
+                    <li v-for="(photo, i) in photos" :key="i" class="w-full md:w-1/2 lg:w-1/3 xl:w-1/4 shrink-0">
+                        <a :href="photo.src"><img :src="photo.src" :alt="photo.alt" loading="lazy" class="h-96 w-full object-cover" /></a>
+                    </li>
+                </ul>
             </div>
-        </site-popup>
 
-        <!-- <p class="text-md mt-6">
-            Убедиться в&nbsp;правильности выбора сервиса по&nbsp;ремонту автостекол вам поможет официальная гарантия от&nbsp;ПРОФИ ГЛАСС на&nbsp;ремонт сколов и&nbsp;трещин на&nbsp;срок 1&nbsp;год.
-        </p> -->
-    </section>
+            <site-popup
+                id="photo-dialog"
+                :open="activePhoto !== null"
+                aria-label="Увеличенная фотография ремонта"
+                class="photo-dialog w-fit bg-white"
+                @close="activePhoto = null"
+            >
+                <div v-if="activePhoto" class="relative w-fit mx-auto">
+                    <img :src="activePhoto.src" :alt="activePhoto.alt" class="photo-dialog-image" />
+                    <span class="photo-label photo-label-before">до ремонта</span>
+                    <span class="photo-label">после ремонта</span>
+                </div>
+            </site-popup>
+
+            <!-- <p class="text-md mt-6">
+                Убедиться в&nbsp;правильности выбора сервиса по&nbsp;ремонту автостекол вам поможет официальная гарантия от&nbsp;ПРОФИ ГЛАСС на&nbsp;ремонт сколов и&nbsp;трещин на&nbsp;срок 1&nbsp;год.
+            </p> -->
+        </section>
+    </div>
 </template>
 
 <style scoped>
