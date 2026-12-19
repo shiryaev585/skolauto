@@ -41,6 +41,7 @@ onMounted(() => {
             <button
                 ref="repairButton"
                 class="site-menu__primary flex items-center gap-2"
+                :class="{ 'is-current-section': route.path === '/' }"
                 type="button"
                 aria-controls="repair-links"
                 :aria-expanded="isRepairOpen"
@@ -67,7 +68,13 @@ onMounted(() => {
             {{ studyLink.label }}
         </nuxt-link>
 
-        <nuxt-link v-for="link in pageLinks" :key="link.href" :to="link.href" class="site-menu__primary inline-flex items-center">
+        <nuxt-link
+            v-for="link in pageLinks"
+            :key="link.href"
+            :to="link.href"
+            class="site-menu__primary inline-flex items-center"
+            :class="{ 'is-current-section': route.path.startsWith(link.href + '/') }"
+        >
             {{ link.label }}
         </nuxt-link>
     </nav>
@@ -80,22 +87,11 @@ onMounted(() => {
 
     &__primary,
     &__link {
-        min-height: 2.75rem;
-
-        &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 3px;
-        }
-
-        &:hover,
-        &[aria-current="page"],
-        &[aria-current="location"] {
-            opacity: .5;
-        }
+        @include site-menu-link;
     }
 
     &__link {
-        display: flex;
+        display: inline-flex;
         align-items: center;
     }
 
@@ -104,11 +100,17 @@ onMounted(() => {
         font-size: .875rem;
         letter-spacing: .04em;
         text-transform: uppercase;
+
+        &:hover img,
+        &.is-current-section img {
+            opacity: .5;
+        }
     }
 
     &__repairs {
         position: relative;
         display: flex;
+        align-items: center;
         height: var(--header-height);
     }
 
@@ -121,7 +123,6 @@ onMounted(() => {
         overflow-y: auto;
         padding: .75rem 1.5rem;
         background: #f8fafc;
-        color: #0f172a;
         box-shadow: 0 .75rem 2rem rgb(6 28 67 / 16%);
     }
 

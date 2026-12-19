@@ -5,6 +5,7 @@ defineProps<{ home?: boolean }>();
 const emit = defineEmits<{ navigate: [] }>();
 const route = useRoute();
 const isMounted = shallowRef(false);
+const isMapActive = computed(() => isMounted.value && route.path.replace(/\/$/, '') + route.hash === mapLink.href);
 
 onMounted(() => {
     // URL fragments are only available in the browser.
@@ -40,10 +41,23 @@ onMounted(() => {
         </div>
 
         <div class="mobile-menu__pages">
-            <nuxt-link v-for="link in pageLinks" :key="link.href" :to="link.href" class="mobile-menu__link" @click="emit('navigate')">
+            <nuxt-link
+                v-for="link in pageLinks"
+                :key="link.href"
+                :to="link.href"
+                :aria-current-value="isMapActive ? 'false' : 'page'"
+                class="mobile-menu__link"
+                :class="{ 'is-current-section': route.path.startsWith(link.href + '/') && !isMapActive }"
+                @click="emit('navigate')"
+            >
                 {{ link.label }}
             </nuxt-link>
-            <nuxt-link :to="mapLink.href" aria-current-value="false" class="mobile-menu__link" @click="emit('navigate')">
+            <nuxt-link
+                :to="mapLink.href"
+                :aria-current-value="isMapActive ? 'location' : 'false'"
+                class="mobile-menu__link"
+                @click="emit('navigate')"
+            >
                 {{ mapLink.label }}
             </nuxt-link>
         </div>
@@ -99,20 +113,9 @@ onMounted(() => {
     }
 
     &__link {
+        @include site-menu-link;
         display: inline-flex;
         align-items: center;
-        min-height: 2.75rem;
-
-        &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 3px;
-        }
-
-        &:hover,
-        &[aria-current="page"],
-        &[aria-current="location"] {
-            opacity: .5;
-        }
     }
 
     &__socials {

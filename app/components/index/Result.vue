@@ -52,8 +52,8 @@ onMounted(async () => {
 <template>
     <div class="container">
         <section aria-labelledby="results-heading">
-            <h2 id="results-heading" class="section-heading">Результат ремонта</h2>
-            <ul class="inner-top-offset list-disc pl-7 text-md">
+            <h2 id="results-heading">Результат ремонта</h2>
+            <ul class="list-disc">
                 <li>Прозрачность стекла в&nbsp;месте ремонта сколов восстанавливается до&nbsp;98%.</li>
                 <li>Прочность трещин после ремонта приближается к&nbsp;прочности целого стекла.</li>
                 <li>Долговечность ремонта сколов и&nbsp;трещин автостекол&nbsp;&mdash; от&nbsp;15&nbsp;лет.</li>
@@ -61,9 +61,9 @@ onMounted(async () => {
             </ul>
         </section>
 
-        <section class="section-top-offset" aria-labelledby="repair-examples">
-            <h2 id="repair-examples" class="section-heading">Примеры ремонта</h2>
-            <div class="inner-top-offset">
+        <section aria-labelledby="repair-examples">
+            <h2 id="repair-examples">Примеры ремонта</h2>
+            <div>
                 <swiper-container
                     v-if="swiperReady"
                     :slides-per-view="1"

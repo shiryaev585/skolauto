@@ -22,7 +22,7 @@ function updateValidity(event: Event) {
 
 <template>
     <div class="flex min-w-0 flex-col gap-2">
-        <label :for="id" class="text-xl text-slate-700">{{ label }}</label>
+        <label :for="id" class="text-xl">{{ label }}</label>
         <input
             v-bind="$attrs"
             :id="id"

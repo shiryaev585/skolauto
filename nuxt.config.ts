@@ -109,6 +109,7 @@ export default defineNuxtConfig({
         '~/plugins/maska.ts',
     ],
     modules: [
+        '@nuxt/content',
         '@nuxt/image',
         '@nuxtjs/tailwindcss',
         '@pinia/nuxt',
@@ -127,6 +128,9 @@ export default defineNuxtConfig({
         'vue-yandex-maps/nuxt',
         'nuxt-gtag'
     ],
+    content: {
+        experimental: { sqliteConnector: 'native' },
+    },
     yandexMaps: {
         apikey: process.env.YMAP_KEY,
     },

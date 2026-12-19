@@ -9,11 +9,11 @@ const addressHref = computed(() => contacts.address.href);
 <template>
     <address class="container not-italic">
         <div class="flex flex-col lg:flex-row gap-4 items-baseline mb-4">
-            <span class="text-xl w-28 text-gray-600">Телефон:</span>
+            <span class="text-xl w-28">Телефон:</span>
             <a :href="phoneHref" class="text-xl link-hover">{{ contacts.phone.value }}</a>
         </div>
         <div class="flex flex-col lg:flex-row gap-4 items-baseline mb-4">
-            <span class="text-xl w-28 text-gray-600">Адрес:</span>
+            <span class="text-xl w-28">Адрес:</span>
             <a :href="addressHref" target="_blank" rel="noopener noreferrer" class="text-xl link-hover">
                 {{ contacts.address.value }}<span class="sr-only"> (на карте, в новой вкладке)</span>
             </a>

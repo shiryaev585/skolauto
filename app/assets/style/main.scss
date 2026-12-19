@@ -1,5 +1,6 @@
 html {
     --brand-red: #ff3547;
+    --text-color: #1e3045;
     --header-height: 5rem;
     scrollbar-gutter: stable;
     scroll-padding-top: calc(var(--header-height) + .5rem);
@@ -18,6 +19,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
     font-family: $font-main;
     font-weight: 400;
+    color: var(--text-color);
 }
 
 .page {
