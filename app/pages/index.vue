@@ -120,15 +120,5 @@ useHead(head);
             margin-top: 1em;
         }
     }
-
-    :deep(address > div) {
-        margin-bottom: 1em;
-        row-gap: 0;
-    }
-
-    :deep(address a), :deep(address span) {
-        font-size: inherit;
-        line-height: inherit;
-    }
 }
 </style>

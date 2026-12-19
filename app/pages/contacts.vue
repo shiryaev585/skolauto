@@ -27,11 +27,11 @@ useHead(head);
 
 <template>
     <div class="page mb-16">
-        <h1 class="section-heading container section-top-offset">Контакты</h1>
+        <h1 class="container section-top-offset">Контакты</h1>
 
-        <common-contacts-info class="section-top-offset" visit-info-id="contacts-visit-info" />
+        <common-contacts-info visit-info-id="contacts-visit-info" />
 
-        <div id="map" class="map container section-top-offset">
+        <div id="map" class="map container">
             <client-only>
                 <yandex-map
                     tag="section"
@@ -63,7 +63,12 @@ useHead(head);
 </template>
 
 <style lang="scss" scoped>
+h1 {
+    @include reading-title;
+}
+
 .map {
+    margin-top: 1.125rem;
     height: 75vh;
 }
 
