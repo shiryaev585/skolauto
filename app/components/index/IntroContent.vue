@@ -122,5 +122,22 @@ const addressHref = computed(() => contacts.address.href);
             padding-top: 4rem;
         }
     }
+
+    @media (min-width: 1024px) {
+        &__message {
+            position: relative;
+            isolation: isolate;
+            text-shadow: 0 1px 5px #020e28;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: -55% -4rem;
+                z-index: -1;
+                background: radial-gradient(ellipse closest-side, rgb(1 15 43 / 70%) 16%, transparent);
+                pointer-events: none;
+            }
+        }
+    }
 }
 </style>
