@@ -29,13 +29,13 @@ const addressHref = computed(() => contacts.address.href);
 
         <ul role="list" class="intro__benefits flex flex-col">
             <li>
-                <span class="intro__benefit-label block">придаём</span>
+                <span class="block">придаём</span>
                 <span class="block">
                     <span aria-hidden="true">✨&nbsp;</span>ПРОЧНОСТЬ трещинам до&nbsp;30&nbsp;МРа
                 </span>
             </li>
             <li class="intro__benefit-offset self-end">
-                <span class="intro__benefit-label block">возвращаем</span>
+                <span class="block">возвращаем</span>
                 <span class="block">
                     <span aria-hidden="true">✨&nbsp;</span>ПРОЗРАЧНОСТЬ сколам до&nbsp;98%
                 </span>
@@ -52,20 +52,17 @@ const addressHref = computed(() => contacts.address.href);
 <style scoped lang="scss">
 .intro {
     &__content {
-        padding-top: 2rem;
-        padding-bottom: 4rem;
+        @include reading-text(inherit);
+        padding-block: 2rem 4rem;
     }
 
     &__brand {
-        font-size: clamp(1.5rem, 6.5vw, 2rem);
-        line-height: 1.2;
+        @include reading-heading(inherit);
+        margin-top: 0;
     }
 
     &__address {
         gap: .25rem;
-        margin-top: 1rem;
-        font-size: clamp(1rem, 4.6vw, 1.25rem);
-        line-height: 1.5;
     }
 
     &__phone {
@@ -74,40 +71,30 @@ const addressHref = computed(() => contacts.address.href);
 
     &__message {
         width: 100%;
-        margin-top: 3rem;
+        max-width: 48rem;
+        margin-top: 2.5rem;
     }
 
     &__heading {
-        color: var(--brand-red);
+        @include reading-title(var(--brand-red));
         font-family: inherit;
-        font-size: clamp(1.25rem, 6.2vw, 2rem);
-        font-weight: 400;
-        line-height: 1.75;
     }
 
     &__heading-first {
         text-decoration: underline;
         text-decoration-thickness: 1px;
-        text-underline-offset: .3em;
+        text-underline-offset: .15em;
     }
 
     &__tagline {
         max-width: 35ch;
-        margin-top: 1rem;
         margin-left: auto;
-        font-size: clamp(1rem, 4.6vw, 1.25rem);
-        line-height: 2;
     }
 
     &__benefits {
-        gap: .75rem;
-        margin-top: 1.5rem;
-        font-size: clamp(.9375rem, 4.5vw, 1.25rem);
-        line-height: 1.6;
-    }
-
-    &__benefit-label {
-        margin-bottom: .25rem;
+        width: min(100%, 44rem);
+        gap: 1em;
+        margin-top: 1em;
     }
 
     &__benefit-offset {
@@ -117,8 +104,6 @@ const addressHref = computed(() => contacts.address.href);
     &__guarantee {
         margin-top: 2.5rem;
         color: var(--brand-red);
-        font-size: clamp(1rem, 4.4vw, 1.25rem);
-        line-height: 1.8;
     }
 
     @media (width < 1024px) {
@@ -135,34 +120,23 @@ const addressHref = computed(() => contacts.address.href);
     @media (min-width: 768px) {
         &__content {
             padding-top: 4rem;
-            padding-bottom: 4rem;
         }
+    }
 
-        &__brand {
-            font-size: 2.5rem;
-        }
-
+    @media (min-width: 1024px) {
         &__message {
-            max-width: 48rem;
-        }
+            position: relative;
+            isolation: isolate;
+            text-shadow: 0 1px 5px #020e28;
 
-        &__heading {
-            font-size: clamp(2rem, 4vw, 3.5rem);
-            line-height: 1.5;
-        }
-
-        &__tagline {
-            font-size: 1.5rem;
-        }
-
-        &__benefits {
-            width: min(100%, 44rem);
-            font-size: 1.5rem;
-        }
-
-        &__guarantee {
-            font-size: 1.5rem;
-            margin-top: 4.5rem;
+            &::before {
+                content: '';
+                position: absolute;
+                inset: -55% -4rem;
+                z-index: -1;
+                background: radial-gradient(ellipse closest-side, rgb(1 15 43 / 70%) 16%, transparent);
+                pointer-events: none;
+            }
         }
     }
 }

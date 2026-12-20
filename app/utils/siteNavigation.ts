@@ -6,7 +6,10 @@ export const repairLinks = [
     { href: '/#faq-heading', label: 'Вопросы и ответы' },
 ];
 
-export const studyLink = { href: '/study', label: 'Обучение' };
+export const studyLinks = [
+    { href: '/study', label: 'Обучение' },
+    { href: '/knowledge', label: 'База знаний' },
+];
 
 export const pageLinks = [
     { href: '/prices', label: 'Цены' },

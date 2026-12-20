@@ -55,7 +55,7 @@ async function startAgain() {
 </script>
 
 <template>
-    <section class="container">
+    <section class="container contact-form">
         <h2 :id="titleId" class="section-heading">{{ title }}</h2>
         <form
             v-if="!success"
@@ -117,6 +117,10 @@ async function startAgain() {
 </template>
 
 <style scoped lang="scss">
+.contact-form {
+    color: var(--text-color);
+}
+
 .form-button {
     @apply mt-4 lg:mt-8 block w-full lg:w-1/3 bg-slate-800 p-4 lg:p-6 shadow-lg text-2xl text-white hover:bg-slate-700;
 }

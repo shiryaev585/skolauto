@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+    <title>Критерий Гриффита</title>
+    <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#6292bf" stroke-opacity=".16"/>
+        </pattern>
+    </defs>
+    <rect width="720" height="240" fill="#edf4fb"/>
+    <rect width="720" height="240" fill="url(#grid)"/>
+    <g transform="translate(177 40) scale(1.5)" fill="#132f52">
+        <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46">
+            <text x="6" y="69">σ</text>
+            <text x="30" y="78" font-size="26">c</text>
+            <text x="52" y="69" font-style="normal">=</text>
+            <text x="176" y="46" text-anchor="middle" font-size="40">2Eγ</text>
+            <text x="176" y="91" text-anchor="middle" font-size="40">πa</text>
+        </g>
+        <path d="M86 57l10 -5 13 40 17 -83H236M133 57H222" fill="none" stroke="#132f52" stroke-width="3"/>
+    </g>
+</svg>

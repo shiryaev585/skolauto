@@ -4,13 +4,16 @@ import IntroContent from './IntroContent.vue';
 
 <template>
     <section class="intro relative grid text-white" aria-labelledby="intro-heading">
-        <nuxt-img
-            class="intro__background absolute inset-0 w-full h-full object-cover object-top"
-            src="/images/index/intro-bg.webp"
-            alt=""
-            loading="eager"
-            fetchpriority="high"
-        />
+        <picture class="absolute inset-0">
+            <source media="(min-width: 1024px)" srcset="/images/index/intro-bg-desktop.webp" />
+            <nuxt-img
+                class="intro__background w-full h-full object-cover object-top"
+                src="/images/index/intro-bg.webp"
+                alt=""
+                loading="eager"
+                fetchpriority="high"
+            />
+        </picture>
 
         <IntroContent class="flex" />
     </section>

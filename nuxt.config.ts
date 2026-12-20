@@ -109,6 +109,7 @@ export default defineNuxtConfig({
         '~/plugins/maska.ts',
     ],
     modules: [
+        '@nuxt/content',
         '@nuxt/image',
         '@nuxtjs/tailwindcss',
         '@pinia/nuxt',
@@ -127,6 +128,17 @@ export default defineNuxtConfig({
         'vue-yandex-maps/nuxt',
         'nuxt-gtag'
     ],
+    content: {
+        experimental: { sqliteConnector: 'native' },
+    },
+    hooks: {
+        'content:file:afterParse': ({ collection, file, content }) => {
+            if (collection.name !== 'knowledge') return;
+
+            const text = file.body.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '');
+            content.wordCount = text.match(/[\p{L}\p{N}]+(?:[-‑][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+        },
+    },
     yandexMaps: {
         apikey: process.env.YMAP_KEY,
     },

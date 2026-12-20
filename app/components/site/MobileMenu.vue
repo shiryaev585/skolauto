@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { mapLink, pageLinks, repairLinks, studyLink } from '~/utils/siteNavigation';
+import { mapLink, pageLinks, repairLinks, studyLinks } from '~/utils/siteNavigation';
 
 defineProps<{ home?: boolean }>();
 const emit = defineEmits<{ navigate: [] }>();
 const route = useRoute();
 const isMounted = shallowRef(false);
+const isMapActive = computed(() => isMounted.value && route.path.replace(/\/$/, '') + route.hash === mapLink.href);
 
 onMounted(() => {
     // URL fragments are only available in the browser.
@@ -34,16 +35,38 @@ onMounted(() => {
         <div>
             <h2 class="mobile-menu__title">Обучение ремонту автостёкол</h2>
             <p class="mobile-menu__subtitle">С нуля до&nbsp;профи</p>
-            <nuxt-link :to="studyLink.href" class="mobile-menu__link" @click="emit('navigate')">
-                {{ studyLink.label }}
-            </nuxt-link>
+            <ul role="list">
+                <li v-for="link in studyLinks" :key="link.href">
+                    <nuxt-link
+                        :to="link.href"
+                        class="mobile-menu__link"
+                        :class="{ 'is-current-section': route.path.startsWith(link.href + '/') }"
+                        @click="emit('navigate')"
+                    >
+                        {{ link.label }}
+                    </nuxt-link>
+                </li>
+            </ul>
         </div>
 
         <div class="mobile-menu__pages">
-            <nuxt-link v-for="link in pageLinks" :key="link.href" :to="link.href" class="mobile-menu__link" @click="emit('navigate')">
+            <nuxt-link
+                v-for="link in pageLinks"
+                :key="link.href"
+                :to="link.href"
+                :aria-current-value="isMapActive ? 'false' : 'page'"
+                class="mobile-menu__link"
+                :class="{ 'is-current-section': route.path.startsWith(link.href + '/') && !isMapActive }"
+                @click="emit('navigate')"
+            >
                 {{ link.label }}
             </nuxt-link>
-            <nuxt-link :to="mapLink.href" aria-current-value="false" class="mobile-menu__link" @click="emit('navigate')">
+            <nuxt-link
+                :to="mapLink.href"
+                :aria-current-value="isMapActive ? 'location' : 'false'"
+                class="mobile-menu__link"
+                @click="emit('navigate')"
+            >
                 {{ mapLink.label }}
             </nuxt-link>
         </div>
@@ -67,9 +90,27 @@ onMounted(() => {
     text-align: center;
 
     &--home {
+        position: relative;
+        isolation: isolate;
         background:
             linear-gradient(rgb(0 10 34 / 35%) 48%, rgb(0 10 34 / 12%) 76%, rgb(0 10 34 / 45%)),
             #365e94 url('/images/index/menu-mountain.webp') 20% 78% / cover;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -8rem 0 auto;
+            height: 16rem;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(
+                transparent,
+                rgb(24 61 120 / 30%) 25%,
+                #183d78 50%,
+                rgb(24 61 120 / 30%) 75%,
+                transparent
+            );
+        }
 
         .mobile-menu__socials {
             padding-top: 4.5rem;
@@ -99,20 +140,9 @@ onMounted(() => {
     }
 
     &__link {
+        @include site-menu-link;
         display: inline-flex;
         align-items: center;
-        min-height: 2.75rem;
-
-        &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 3px;
-        }
-
-        &:hover,
-        &[aria-current="page"],
-        &[aria-current="location"] {
-            opacity: .5;
-        }
     }
 
     &__socials {

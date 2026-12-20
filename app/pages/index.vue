@@ -41,62 +41,84 @@ useHead(head);
         <index-intro />
         <MobileMenu class="lg:hidden" home />
 
-        <section class="container section-top-offset flex flex-col gap-6" aria-labelledby="what-we-repair">
-            <h2 id="what-we-repair" class="section-heading">Что ремонтируем</h2>
-            <div class="flex flex-col md:flex-row justify-between gap-6">
-                <div class="flex flex-col gap-6">
-                    <div class="flex flex-col">
-                        <span class="text-md">Сервис ПРОФИ ГЛАСС с&nbsp;2008г. проводит ремонт автостекол&nbsp;&mdash; сколов и&nbsp;трещин различной формы, размеров, состояний и&nbsp;мест расположения:</span>
-                        <ul class="list-disc pl-7 text-md">
-                            <li>простых и&nbsp;сложных сколов, коротких и&nbsp;длинных трещин;</li>
-                            <li>новых и&nbsp;старых, чистых и&nbsp;грязных;</li>
-                            <li>в&nbsp;наружном и&nbsp;внутреннем слое стекла;</li>
-                            <li>на&nbsp;лобовых, боковых, задних стеклах, стеклянных люках и&nbsp;панорамных крышах авто;</li>
-                            <li>на&nbsp;бронированных автостеклах.</li>
-                        </ul>
-                    </div>
+        <div class="home-content">
+            <section class="container" aria-labelledby="what-we-repair">
+                <h2 id="what-we-repair">Что ремонтируем</h2>
+                <p>Сервис ПРОФИ ГЛАСС с&nbsp;2008г. проводит ремонт автостекол&nbsp;&mdash; сколов и&nbsp;трещин различной формы, размеров, состояний и&nbsp;мест расположения:</p>
+                <ul class="list-disc">
+                    <li>простых и&nbsp;сложных сколов, коротких и&nbsp;длинных трещин;</li>
+                    <li>новых и&nbsp;старых, чистых и&nbsp;грязных;</li>
+                    <li>в&nbsp;наружном и&nbsp;внутреннем слое стекла;</li>
+                    <li>на&nbsp;лобовых, боковых, задних стеклах, стеклянных люках и&nbsp;панорамных крышах авто;</li>
+                    <li>на&nbsp;бронированных автостеклах.</li>
+                </ul>
 
-                    <div class="flex flex-col">
-                        <span class="text-md">Сервис ПРОФИ ГЛАСС обслуживает все категории автотранспорта:</span>
-                        <ul class="list-disc pl-7 text-md">
-                            <li>легковые автомобили;</li>
-                            <li>грузовые автомобили;</li>
-                            <li>автобусы и&nbsp;круизные лайнеры;</li>
-                            <li>тяжёлые грузовики и&nbsp;траки.</li>
-                        </ul>
-                    </div>
+                <p>Сервис ПРОФИ ГЛАСС обслуживает все категории автотранспорта:</p>
+                <ul class="list-disc">
+                    <li>легковые автомобили;</li>
+                    <li>грузовые автомобили;</li>
+                    <li>автобусы и&nbsp;круизные лайнеры;</li>
+                    <li>тяжёлые грузовики и&nbsp;траки.</li>
+                </ul>
+            </section>
+
+            <index-result />
+
+            <div class="container home-content__guarantee">
+                <p>
+                    Убедиться в&nbsp;правильности выбора сервиса по&nbsp;ремонту автостекол вам поможет <b>официальная гарантия</b> от&nbsp;ПРОФИ ГЛАСС на&nbsp;ремонт сколов и&nbsp;трещин на&nbsp;срок 1&nbsp;год.
+                </p>
+
+                <p class="font-bold">
+                    Где другие предлагают только замену, мы&nbsp;делаем ремонт и&nbsp;даем гарантию.
+                </p>
+            </div>
+
+            <common-prices class="mt-10" :prices="prices" />
+
+            <index-faq :faq="faq" />
+
+            <!-- <common-form class="section-top-offset" title="Связаться с нами" embedded /> -->
+
+            <section aria-labelledby="contacts-heading">
+                <h2 id="contacts-heading" class="container">Контакты</h2>
+                <common-contacts-info />
+                <div class="container mt-[1em]">
+                    <nuxt-link to="/contacts#map" class="inline-flex items-center min-h-11 underline underline-offset-4 link-hover">
+                        Карта проезда
+                    </nuxt-link>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <index-result class="section-top-offset" />
-
-        <div class="container section-top-offset flex flex-col gap-2">
-            <p>
-                Убедиться в&nbsp;правильности выбора сервиса по&nbsp;ремонту автостекол вам поможет <b>официальная гарантия</b> от&nbsp;ПРОФИ ГЛАСС на&nbsp;ремонт сколов и&nbsp;трещин на&nbsp;срок 1&nbsp;год.
-            </p> 
-
-            <p class="font-bold">
-                Где другие предлагают только замену, мы&nbsp;делаем ремонт и&nbsp;даем гарантию.
-            </p>
+            <!-- <index-posts-carousel class="section-top-offset" /> -->
         </div>
-
-        <common-prices class="section-top-offset" :prices="prices" />
-
-        <index-faq class="section-top-offset" :faq="faq" />
-
-        <!-- <common-form class="section-top-offset" title="Связаться с нами" embedded /> -->
-
-        <section class="section-top-offset" aria-labelledby="contacts-heading">
-            <h2 id="contacts-heading" class="container section-heading">Контакты</h2>
-            <common-contacts-info class="inner-top-offset" />
-            <div class="container mt-4">
-                <nuxt-link to="/contacts#map" class="inline-flex items-center min-h-11 text-xl underline underline-offset-4 link-hover">
-                    Карта проезда
-                </nuxt-link>
-            </div>
-        </section>
-
-        <!-- <index-posts-carousel class="section-top-offset" /> -->
     </div>
 </template>
+
+<style lang="scss" scoped>
+.home-content {
+    @include reading-text;
+
+    :deep(section > h2) {
+        @include reading-heading;
+        margin-inline: auto;
+    }
+
+    p, :deep(details p), :deep(.list-disc) {
+        max-width: 48rem;
+    }
+
+    :deep(.list-disc) {
+        margin-block: 1em;
+        padding-left: 1.5em;
+    }
+
+    &__guarantee {
+        margin-top: 1em;
+
+        p + p {
+            margin-top: 1em;
+        }
+    }
+}
+</style>
