@@ -18,10 +18,10 @@ defineProps({
                 <div
                     v-for="price in prices"
                     :key="price.id"
-                    class="flex flex-wrap items-baseline justify-between gap-x-4 py-4 first:pt-0 border-slate-500 border-b border-dotted"
+                    class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-4 first:pt-0 border-slate-500 border-b border-dotted"
                 >
-                    <dt>{{ price.label }}</dt>
-                    <dd>{{ price.value }}</dd>
+                    <dt class="break-words">{{ price.label }}</dt>
+                    <dd class="whitespace-nowrap text-right">{{ price.value }}</dd>
                 </div>
             </dl>
             <p id="prices-note" class="prices__note flex flex-col">
@@ -48,6 +48,12 @@ defineProps({
         font-size: 1rem;
         margin-top: 1em;
         gap: 1em;
+    }
+
+    @media (width < 1024px) {
+        dt {
+            font-size: 1rem;
+        }
     }
 }
 </style>

@@ -3,7 +3,7 @@
         href="https://t.me/glassnewtech"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-start sm:items-center gap-3 sm:gap-5 mt-9 p-5 md:p-8 text-white bg-[#0e294c] hover:bg-[#173860]"
+        class="flex items-start sm:items-center gap-3 sm:gap-5 mt-9 p-5 md:p-8 text-white bg-[#28496d] hover:bg-[#33577e]"
     >
         <svg aria-hidden="true" class="w-6 sm:w-10 shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
             <path d="M4 17L36 5 30 35 17 24 28 13 13 21 4 17M13 21l3 11 5-5" />

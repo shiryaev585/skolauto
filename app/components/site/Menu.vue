@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { pageLinks, repairLinks, studyLink } from '~/utils/siteNavigation';
+import { pageLinks, repairLinks, studyLinks } from '~/utils/siteNavigation';
 
 const route = useRoute();
 const repairs = useTemplateRef<HTMLElement>('repairs');
@@ -64,12 +64,8 @@ onMounted(() => {
             </ul>
         </div>
 
-        <nuxt-link :to="studyLink.href" class="site-menu__primary inline-flex items-center">
-            {{ studyLink.label }}
-        </nuxt-link>
-
         <nuxt-link
-            v-for="link in pageLinks"
+            v-for="link in [...studyLinks, ...pageLinks]"
             :key="link.href"
             :to="link.href"
             class="site-menu__primary inline-flex items-center"

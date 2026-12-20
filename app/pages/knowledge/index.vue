@@ -57,7 +57,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
     <div class="page container pb-16">
         <div class="section-top-offset flex items-baseline gap-4 mb-6">
             <h1>База знаний</h1>
-            <span class="text-sm text-slate-600 tabular-nums" role="status">{{ articleCount(results.length) }}</span>
+            <span class="text-slate-600 tabular-nums" role="status">{{ articleCount(results.length) }}</span>
         </div>
 
         <KnowledgeFilterFields

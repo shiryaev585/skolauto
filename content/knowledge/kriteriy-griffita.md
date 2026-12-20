@@ -1,6 +1,6 @@
 ---
 title: Критерий Гриффита
-order: 20
+order: 2
 topics: [Физика, Трещины]
 description: Как длина трещины и поверхностная энергия стекла влияют на напряжение, при котором трещина начнёт расти.
 image: /images/knowledge/kriteriy-griffita.svg
