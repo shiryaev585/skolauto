@@ -97,6 +97,14 @@ export default defineNuxtConfig({
         },
     },
     vite: {
+        $server: {
+            build: {
+                rolldownOptions: {
+                    // Keep the absolute imports from Nuxt's async transform external too.
+                    external: [/[\\/]node_modules[\\/]unctx[\\/]/],
+                },
+            },
+        },
         css: {
             preprocessorOptions: {
                 scss: {
