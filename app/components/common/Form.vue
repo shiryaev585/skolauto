@@ -1,131 +1,90 @@
 <script setup lang="ts">
-import { useGlobalStore } from '~/stores/global';
+const props = defineProps<{
+    title: string;
+    headingId: string;
+}>();
 
-const props = withDefaults(defineProps<{
-    title?: string;
-    headingId?: string;
-    btnInner?: string;
-    embedded?: boolean;
-}>(), {
-    title: 'Заказать звонок',
-    btnInner: 'Связаться с нами',
-});
+const formOrigin = 'https://formdesigner.ru';
+const frame = useTemplateRef<HTMLIFrameElement>('frame');
+const frameHeight = ref<number>();
 
-const id = useId();
-const titleId = computed(() => props.headingId ?? `${id}-title`);
-const globalStore = useGlobalStore();
-const config = useRuntimeConfig();
-const form = useTemplateRef<HTMLFormElement>('form');
-const retry = useTemplateRef<HTMLButtonElement>('retry');
-const pending = ref(false);
-const success = ref(false);
-const error = ref('');
+function registerFrame() {
+    frame.value?.contentWindow?.postMessage(JSON.stringify({
+        type: 'register',
+        data: { id: props.headingId, url: location.origin + location.pathname, referrer: '' },
+    }), formOrigin);
+}
 
-async function onSubmit() {
-    const element = form.value;
-    if (!element || pending.value) return;
+function resizeFrame(event: MessageEvent) {
+    if (event.origin !== formOrigin || event.source !== frame.value?.contentWindow || typeof event.data !== 'string') return;
 
-    pending.value = true;
-    error.value = '';
     try {
-        const response = await fetch(config.public.requestUrl, {
-            method: 'POST',
-            body: new FormData(element),
-            headers: { Accept: 'application/json' },
-        });
-        if (!response.ok) throw new Error('Request failed');
-
-        const hadFocus = element.contains(document.activeElement);
-        success.value = true;
-        await nextTick();
-        if (hadFocus) retry.value?.focus();
+        const message = JSON.parse(event.data);
+        const height = message?.data?.height;
+        if (message?.type === props.headingId && Number.isFinite(height) && height > 0) {
+            frameHeight.value = Math.ceil(height);
+        }
     } catch {
-        error.value = 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.';
-    } finally {
-        pending.value = false;
+        // Ignore unrelated messages from the embedded page.
     }
 }
 
-async function startAgain() {
-    success.value = false;
-    await nextTick();
-    const name = form.value?.elements.namedItem('name');
-    if (name instanceof HTMLInputElement) name.focus();
-}
+onMounted(() => {
+    window.addEventListener('message', resizeFrame);
+    onScopeDispose(() => window.removeEventListener('message', resizeFrame));
+    // The cross-origin frame may already have loaded before Vue attached @load.
+    if (frame.value?.contentDocument === null) registerFrame();
+});
 </script>
 
 <template>
-    <section class="container contact-form">
-        <h2 :id="titleId" class="section-heading">{{ title }}</h2>
-        <form
-            v-if="!success"
-            ref="form"
-            method="post"
-            :action="config.public.requestUrl"
-            enctype="multipart/form-data"
-            :aria-labelledby="titleId"
-            :aria-busy="pending"
-            class="inner-top-offset"
-            @submit.prevent="onSubmit"
+    <section class="contact-form" :aria-labelledby="headingId">
+        <h2 :id="headingId">{{ title }}</h2>
+        <p>Оставьте имя и телефон, и мы вам перезвоним.</p>
+        <div
+            class="contact-form__viewport mt-4 w-full max-w-[600px]"
+            :style="frameHeight ? { '--frame-height': frameHeight + 'px' } : undefined"
         >
-            <p class="mb-3">Оба поля обязательны.</p>
-            <div class="grid gap-6 lg:grid-cols-3">
-                <ui-input
-                    :id="`${id}-name`"
-                    name="name"
-                    type="text"
-                    autocomplete="name"
-                    :autofocus="!embedded"
-                    label="Имя"
-                    pattern=".*\S.*"
-                    error-message="Введите имя."
-                    required
-                />
-                <ui-input
-                    :id="`${id}-phone`"
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                    label="Телефон"
-                    mask-data="+7 (###) ###-##-##"
-                    pattern="\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}"
-                    error-message="Введите все 10 цифр номера после +7."
-                    required
-                />
-            </div>
-
-            <p class="inner-top-offset">
-                Нажимая кнопку «{{ btnInner }}» Вы даёте своё согласие на обработку
-                <nuxt-link class="underline link-hover" to="/privacy" @click="!embedded && globalStore.togglePopup(false)">персональных данных</nuxt-link>
-            </p>
-
-            <button type="submit" :aria-disabled="pending || undefined" class="form-button">
-                {{ btnInner }}
-            </button>
-        </form>
-
-        <site-preloader :show-preloader="pending" aria-hidden="true" />
-        <p role="status" class="mt-4 text-xl empty:m-0">
-            <template v-if="success">Заявка принята. Мы свяжемся с вами в ближайшее время.</template>
-            <template v-else-if="pending">Отправляем заявку…</template>
-        </p>
-        <p role="alert" class="mt-4 font-semibold text-red-800 empty:m-0">{{ error }}</p>
-        <button v-if="success" ref="retry" type="button" class="form-button" @click="startAgain">
-            Отправить ещё раз
-        </button>
+            <iframe
+                ref="frame"
+                src="https://formdesigner.ru/form/iframe/248343"
+                title="Заказать обратный звонок в ProfiGlass"
+                loading="lazy"
+                class="block w-full"
+                @load="registerFrame"
+            ></iframe>
+        </div>
     </section>
 </template>
 
 <style scoped lang="scss">
 .contact-form {
-    color: var(--text-color);
-}
+    @include reading-text;
+    container-type: inline-size;
 
-.form-button {
-    @apply mt-4 lg:mt-8 block w-full lg:w-1/3 bg-slate-800 p-4 lg:p-6 shadow-lg text-2xl text-white hover:bg-slate-700;
-}
+    h2 {
+        @include reading-heading;
+        margin-top: 0;
+    }
 
-.form-button[aria-disabled="true"] {
-    cursor: wait;
+    &__viewport {
+        --fallback-height: 333px;
+        --footer-height: 25px;
+        height: calc(var(--frame-height, var(--fallback-height)) - var(--footer-height));
+        overflow: clip;
+
+        @include xs-down {
+            --fallback-height: 374px;
+        }
+
+        // The FormDesigner footer wraps to two lines on narrow screens.
+        @container (max-width: 310px) {
+            --footer-height: 38px;
+        }
+
+        iframe {
+            height: var(--frame-height, var(--fallback-height));
+        }
+    }
 }
 </style>

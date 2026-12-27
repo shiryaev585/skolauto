@@ -27,7 +27,6 @@ jobs:
       - name: Generate static site
         run: bun run generate
         env:
-          REQUEST_URL: ${{ secrets.REQUEST_URL }}
           YMAP_KEY: ${{ secrets.YMAP_KEY }}
           NUXT_PUBLIC_GTAG_ID: ${{ secrets.NUXT_PUBLIC_GTAG_ID }}
 

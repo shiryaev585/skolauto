@@ -58,7 +58,12 @@ useHead(head);
             </client-only>
         </div>
 
-        <!-- <common-form class="section-top-offset" title="Связаться с нами" embedded /> -->
+        <common-form
+            id="callback"
+            class="container section-top-offset"
+            heading-id="callback-heading" 
+            title="Связаться с нами"
+        />
     </div>
 </template>
 

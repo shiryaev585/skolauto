@@ -105,9 +105,6 @@ export default defineNuxtConfig({
             },
         },
     },
-    plugins: [
-        '~/plugins/maska.ts',
-    ],
     modules: [
         '@nuxt/content',
         '@nuxt/image',
@@ -141,11 +138,6 @@ export default defineNuxtConfig({
     },
     yandexMaps: {
         apikey: process.env.YMAP_KEY,
-    },
-    runtimeConfig: {
-        public: {
-            requestUrl: process.env.REQUEST_URL,
-        },
     },
     gtag: {
         id: process.env.NUXT_PUBLIC_GTAG_ID,

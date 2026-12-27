@@ -74,11 +74,19 @@ useHead(head);
                 </p>
             </div>
 
-            <common-prices class="mt-10" :prices="prices" />
+            <common-prices
+                class="mt-10"
+                :prices="prices"
+            />
 
             <index-faq :faq="faq" />
 
-            <!-- <common-form class="section-top-offset" title="Связаться с нами" embedded /> -->
+            <common-form
+                id="callback"
+                class="container mt-10"
+                heading-id="callback-heading"
+                title="Связаться с нами"
+            />
 
             <section aria-labelledby="contacts-heading">
                 <h2 id="contacts-heading" class="container">Контакты</h2>
