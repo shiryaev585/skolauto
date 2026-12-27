@@ -33,7 +33,7 @@ onMounted(() => {
 
 <template>
     <nav
-        class="site-menu"
+        class="site-menu gap-5 xl:gap-6 2xl:gap-10"
         aria-label="Основная навигация"
         @keydown.esc="dismissWithKeyboard"
     >
@@ -79,7 +79,6 @@ onMounted(() => {
 <style lang="scss" scoped>
 .site-menu {
     align-items: center;
-    gap: clamp(1.25rem, 2.5vw, 2.5rem);
 
     &__primary,
     &__link {

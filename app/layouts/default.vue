@@ -21,10 +21,10 @@ watch(() => route.path, async () => {
             id="callback-dialog"
             :open="globalStore.isPopup"
             aria-labelledby="callback-title"
-            class="w-full md:w-3/4 bg-white"
+            class="w-[40rem] bg-white"
             @close="globalStore.togglePopup(false)"
         >
-            <common-form class="py-16" heading-id="callback-title" title="Заказать звонок" />
+            <common-form v-if="globalStore.isPopup" class="px-5 pt-12 pb-4" heading-id="callback-title" title="Заказать звонок" />
         </site-popup>
         <main id="main-content" ref="main" tabindex="-1" :inert="globalStore.isMenu">
             <slot></slot>

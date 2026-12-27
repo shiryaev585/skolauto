@@ -4,6 +4,7 @@ export const repairLinks = [
     { href: '/#repair-examples', label: 'Примеры ремонта' },
     { href: '/#prices-heading', label: 'Стоимость ремонта' },
     { href: '/#faq-heading', label: 'Вопросы и ответы' },
+    { href: '/#callback', label: 'Заказать звонок' },
 ];
 
 export const studyLinks = [
